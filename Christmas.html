@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas - Elegant Red</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* --- CSS VARIABEL & RESET --- */
+        :root {
+            --dark-red: #2e0101;
+            --elegant-red: #7a0000;
+            --gold: #d4af37;
+            --light-gold: #f3e5ab;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--white);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--elegant-red) 0%, var(--dark-red) 100%);
+            background-attachment: fixed;
+            position: relative; 
+        }
+
+        /* --- TOMBOL MUSIK --- */
+        #music-toggle {
+            position: fixed; top: 20px; right: 20px;
+            background: rgba(212, 175, 55, 0.2); border: 1px solid var(--gold);
+            color: var(--gold); padding: 10px 15px; border-radius: 30px;
+            cursor: pointer; z-index: 9999; font-family: 'Poppins', sans-serif;
+            font-size: 1rem; display: flex; align-items: center; gap: 8px;
+            transition: all 0.3s ease; backdrop-filter: blur(5px);
+        }
+        #music-toggle:hover { background: var(--gold); color: var(--dark-red); }
+        #music-toggle.playing { animation: pulseMusic 2s infinite; }
+        @keyframes pulseMusic {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* --- CONTAINER ELEMEN ABSTRAK --- */
+        #abstract-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 300vh; 
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+
+        .bg-png {
+            position: absolute;
+            animation: floatPng 6s ease-in-out infinite alternate;
+            opacity: 0.15; 
+            object-fit: contain;
+        }
+
+        /* Filter Warna */
+        .png-green { filter: invert(30%) sepia(90%) saturate(500%) hue-rotate(100deg) brightness(90%); }
+        .png-red { filter: invert(15%) sepia(90%) saturate(1000%) hue-rotate(330deg) brightness(80%); }
+        .png-gold { filter: invert(80%) sepia(50%) saturate(600%) hue-rotate(10deg) brightness(100%); }
+
+        @keyframes floatPng {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        /* --- ANIMASI SALJU --- */
+        #snow-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .snowflake {
+            position: absolute; top: -10px; color: var(--white); opacity: 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- GENERAL SECTION --- */
+        section {
+            min-height: 100vh; padding: 4rem 2rem; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative; z-index: 10;
+        }
+
+        /* --- LANDING PAGE --- */
+        #landingPage {
+            min-height: 150vh; justify-content: flex-start; padding-top: 15vh;
+        }
+
+        .hero::before {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, rgba(212,175,55,0.15) 0%, transparent 60%);
+            pointer-events: none; z-index: -1;
+        }
+
+        /* --- ANIMASI TEKS MERRY CHRISTMAS --- */
+        .hero-title {
+            font-family: 'Great Vibes', cursive; font-size: 7rem; margin-bottom: 1rem; 
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.8); display: flex; flex-wrap: wrap; 
+            justify-content: center; perspective: 1000px;
+        }
+        .hero-title span {
+            display: inline-block; opacity: 0; transform: translateY(30px) rotateX(-90deg);
+            animation: dropIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes dropIn { to { opacity: 1; transform: translateY(0) rotateX(0); } }
+
+        .letter-m { 
+            color: var(--white); font-size: 1.3em; margin-right: -5px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.3);
+            animation: pulseGlowWhite 3s infinite alternate;
+        }
+        .letter-c { 
+            color: #0f7d4f; font-size: 1.3em; margin-right: -5px;
+            text-shadow: 0 0 20px rgba(15, 125, 79, 0.6), 0 0 40px rgba(15, 125, 79, 0.3);
+            animation: pulseGlowGreen 3s infinite alternate;
+        }
+        .rest-text { color: var(--gold); }
+        @keyframes pulseGlowWhite {
+            from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.4); }
+            to { text-shadow: 0 0 30px rgba(255, 255, 255, 0.9), 0 0 50px rgba(212, 175, 55, 0.4); }
+        }
+        @keyframes pulseGlowGreen {
+            from { text-shadow: 0 0 10px rgba(15, 125, 79, 0.4); }
+            to { text-shadow: 0 0 30px rgba(15, 125, 79, 0.9), 0 0 50px rgba(212, 175, 55, 0.4); }
+        }
+
+        .divider {
+            width: 0px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 1.5rem 0 3rem 0; animation: expandLine 1.5s ease 1s forwards;
+        }
+        @keyframes expandLine { to { width: 250px; } }
+
+        /* --- KOTAK MENU UTAMA --- */
+        .menu-container { display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: center; perspective: 1000px; }
+        .card {
+            background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(212, 175, 55, 0.3); 
+            padding: 2.5rem 2rem; border-radius: 15px; width: 300px; 
+            cursor: pointer; backdrop-filter: blur(12px); position: relative; 
+            overflow: hidden; transform-style: preserve-3d;
+            transition: transform 0.1s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            opacity: 0; animation: fadeUp 0.8s ease forwards;
+        }
+        .card:nth-child(1) { animation-delay: 1.5s; }
+        .card:nth-child(2) { animation-delay: 1.7s; }
+        .card:nth-child(3) { animation-delay: 1.9s; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s ease; z-index: 1;
+        }
+        .card:hover::before { left: 100%; }
+        .card:hover { border-color: var(--gold); box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 20px rgba(212, 175, 55, 0.2); }
+        .card-content { position: relative; z-index: 2; transform: translateZ(30px); }
+        .card h3 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 1rem; font-size: 1.5rem; letter-spacing: 1px; }
+        .card p { font-size: 0.95rem; line-height: 1.6; color: #ddd; }
+
+        /* --- ELEMEN FLOATING DI LANDING PAGE --- */
+        .landing-deco {
+            position: absolute; z-index: 1; opacity: 0.8;
+            animation: floatDeco 4s ease-in-out infinite alternate;
+            filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.5));
+        }
+        @keyframes floatDeco {
+            0% { transform: translateY(0) rotate(-5deg); }
+            100% { transform: translateY(-25px) rotate(5deg); }
+        }
+
+        /* --- SECTION 2: VIBES & GALLERY 3D --- */
+        .christmas-vibes {
+            background: rgba(46, 1, 1, 0.8); backdrop-filter: blur(10px);
+            padding: 6rem 2rem; border-top: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative; z-index: 10;
+        }
+        .vibes-title { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold); margin-bottom: 1rem; }
+        .vibes-subtitle { font-family: 'Poppins', sans-serif; color: #ccc; margin-bottom: 4rem; max-width: 600px; line-height: 1.8; }
+
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1000px; width: 100%; }
+        .gallery-item {
+            background: rgba(0, 0, 0, 0.3); border-radius: 15px; padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.3s;
+            display: flex; flex-direction: column; align-items: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .gallery-item:hover { transform: translateY(-10px); border-color: var(--gold); }
+
+        .floating-coin {
+            width: 80px; height: 80px; margin-bottom: 1.5rem; position: relative;
+            animation: coinFloat 3s ease-in-out infinite alternate, coinSpin 8s linear infinite;
+        }
+        .gallery-item:nth-child(1) .floating-coin { filter: drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(255, 50, 50, 0.7)) drop-shadow(0px 4px 0px #7a0000) drop-shadow(0px 8px 0px #3a0000); } 
+        .gallery-item:nth-child(2) .floating-coin { filter: drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(150, 200, 255, 0.7)) drop-shadow(0px 4px 0px #4a5a6a) drop-shadow(0px 8px 0px #222a33); } 
+        .gallery-item:nth-child(3) .floating-coin { filter: drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(255, 200, 0, 0.7)) drop-shadow(0px 4px 0px #997a1b) drop-shadow(0px 8px 0px #4d3d0d); } 
+        .gallery-item:nth-child(4) .floating-coin { filter: drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(0, 255, 100, 0.7)) drop-shadow(0px 4px 0px #0d5c38) drop-shadow(0px 8px 0px #052e1c); } 
+        @keyframes coinFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
+        @keyframes coinSpin { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+
+        .gallery-item h4 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .gallery-item p { font-size: 0.9rem; color: #bbb; text-align: center; }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            animation: bounce 2s infinite; color: var(--gold); font-size: 2rem; z-index: 10;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        /* --- HALAMAN MINUMAN & COOKIES --- */
+        #drinkPage, #cookiePage {
+            display: none; min-height: 100vh; background: rgba(46, 1, 1, 0.95); 
+            backdrop-filter: blur(15px); padding: 4rem 2rem; z-index: 20;
+        }
+        .page-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold); margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
+        .page-subtitle { color: #ccc; margin-bottom: 3rem; font-size: 1.1rem; }
+        
+        .recipe-grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; max-width: 1000px; }
+        .recipe-card {
+            background: rgba(0,0,0,0.5); border: 1px solid var(--gold); border-radius: 15px;
+            padding: 2rem; width: 300px; text-align: left; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .recipe-card:hover { transform: translateY(-10px); }
+        .recipe-card img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 1rem; display: block; margin-left: auto; margin-right: auto; }
+        .recipe-card h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.5rem; margin-bottom: 1rem; text-align: center; }
+        .recipe-card ul, .recipe-card ol { color: #ddd; font-size: 0.9rem; padding-left: 1.2rem; line-height: 1.8; }
+        
+        /* --- UPLOAD PAGE --- */
+        #uploadPage, #storyPage, #resultPage { display: none; min-height: 100vh; position: relative; z-index: 10; }
+        .upload-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 2rem; }
+        .upload-slot {
+            width: 120px; height: 120px; border: 2px dashed rgba(212, 175, 55, 0.6); border-radius: 8px;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; position: relative; overflow: hidden; background: rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        .upload-slot:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); transform: scale(1.05); }
+        .upload-slot input[type="file"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .upload-slot img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .upload-slot span { color: var(--gold); font-size: 2rem; }
+
+        .btn-gold {
+            background: var(--gold); color: var(--dark-red); border: none;
+            padding: 1rem 3rem; font-size: 1.1rem; font-weight: bold;
+            border-radius: 30px; cursor: pointer; margin-top: 2rem;
+            transition: all 0.3s ease; font-family: 'Poppins', sans-serif;
+        }
+        .btn-gold:disabled { background: #555; cursor: not-allowed; color: #888; }
+        .btn-gold:hover:not(:disabled) { background: var(--light-gold); transform: scale(1.05); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+
+        /* --- STORY PLAYER --- */
+        #storyPage { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 1000; }
+        .progress-container { display: flex; gap: 5px; padding: 10px; position: absolute; top: 0; left: 0; width: 100%; z-index: 10; }
+        .progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; transition: background 0.3s; }
+        .progress-bar.active { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+        .story-content { position: relative; width: 100%; height: 100%; overflow: hidden; }
+        .story-slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; transform: translateX(100%);
+        }
+        .story-slide.active { opacity: 1; transform: translateX(0); }
+        .story-slide img.foto-user { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) contrast(1.1); }
+
+        .christmas-element { position: absolute; z-index: 5; animation: float 3s ease-in-out infinite; opacity: 0.9; }
+        .christmas-element img { width: 130px; height: auto; } 
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .lyric {
+            position: absolute; bottom: 15%; width: 100%; text-align: center;
+            font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.9); padding: 0 20px; z-index: 10;
+        }
+
+        .tap-area { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 20; cursor: pointer; }
+
+        /* --- RESULT PAGE --- */
+        #resultPage { display: none; padding: 3rem 2rem; flex-direction: column; align-items: center; background: var(--dark-red); }
+        .photobooth-container {
+            display: flex; gap: 20px; background: rgba(0,0,0,0.4);
+            padding: 20px; border: 2px solid var(--gold); border-radius: 10px;
+        }
+        .strip { 
+            display: flex; flex-direction: column; gap: 15px; background: #1a0000;
+            padding: 12px; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 5px;
+        }
+        .strip img { width: 200px; height: 200px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); }
+        #downloadBtn { display: none; margin-top: 2rem; }
+        
+        .back-btn {
+            position: absolute; top: 20px; left: 20px; z-index: 30;
+            color: var(--gold); font-size: 2rem; cursor: pointer; text-shadow: 0 0 5px #000;
+        }
+
+        /* =========================================
+           MEDIA QUERIES (MODE HP & TABLET)
+           ========================================= */
+        @media screen and (max-width: 768px) {
+            .hero-title { font-size: 4rem; }
+            .page-title { font-size: 2.5rem; }
+            .vibes-title { font-size: 2rem; }
+            .lyric { font-size: 2.5rem; bottom: 20%; }
+
+            .menu-container { flex-direction: column; align-items: center; gap: 1.5rem; }
+            .card { width: 90%; max-width: 350px; padding: 1.5rem; }
+            
+            .upload-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .upload-slot { width: 100px; height: 100px; }
+            .gallery { grid-template-columns: 1fr; }
+            
+            .photobooth-container { flex-direction: column; }
+            .strip img { width: 150px; height: 150px; }
+
+            .landing-deco { width: 60px !important; opacity: 0.5; }
+            #music-toggle { top: 10px; right: 10px; padding: 8px 12px; font-size: 0.8rem; }
+        }
+
+        @media screen and (max-width: 480px) {
+            .hero-title { font-size: 3rem; }
+            .upload-grid { grid-template-columns: repeat(2, 1fr); }
+            .upload-slot { width: 80px; height: 80px; }
+            .upload-slot span { font-size: 1.5rem; }
+            .christmas-element img { width: 80px; }
+            .recipe-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="music-toggle" onclick="toggleMusic()">🎵 Aktifkan Suara</button>
+
+    <!-- AUDIO -->
+    <audio id="bgm" loop><source src="audio/bgm.mp3" type="audio/mpeg"></audio>
+    <audio id="click-sound"><source src="audio/click.mp3" type="audio/mpeg"></audio>
+
+    <div id="abstract-bg"></div>
+    <div id="snow-container"></div>
+
+    <!-- SECTION 1: LANDING PAGE -->
+    <section class="hero" id="landingPage">
+        <img src="Images/10.png" class="landing-deco" style="top: 15%; left: 10%; width: 100px; animation-delay: 0s;">
+        <img src="Images/13.png" class="landing-deco" style="top: 25%; right: 12%; width: 90px; animation-delay: 1s;">
+        <img src="Images/17.png" class="landing-deco" style="bottom: 25%; left: 15%; width: 80px; animation-delay: 2s;">
+        <img src="Images/18.png" class="landing-deco" style="bottom: 15%; right: 18%; width: 110px; animation-delay: 1.5s;">
+
+        <h1 class="hero-title" id="titleContainer"></h1>
+        <div class="divider"></div>
+        
+        <div class="menu-container" id="cardContainer">
+            <div class="card" onclick="playClick(); goToPage('uploadPage')">
+                <div class="card-content">
+                    <h3>📸 Buat Foto Trend</h3>
+                    <p>Upload 8 fotomu dan buat photobooth Natal elegan dengan sentuhan lirik lagu.</p>
+                </div>
+            </div>
+            <div class="card" onclick="playClick(); goToPage('drinkPage')">
+                <div class="card-content">
+                    <h3>☕ Ide Minuman Hangat</h3>
+                    <p>Temukan resep minuman untuk malam Natal yang hangat dan menenangkan.</p>
+                </div>
+            </div>
+            <div class="card" onclick="playClick(); goToPage('cookiePage')">
+                <div class="card-content">
+                    <h3>🍪 Resep Cookies Coklat</h3>
+                    <p>Cara membuat cookies coklat yang lezat dan sempurna untuk berbagi.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">⌄</div>
+    </section>
+
+    <!-- SECTION 2: GALLERY -->
+    <section class="christmas-vibes" id="vibesPage">
+        <h2 class="vibes-title">The Magic of Christmas</h2>
+        <p class="vibes-subtitle">"Natal bukan hanya tentang hadiah, tapi tentang kehangatan, kebersamaan, dan kenangan yang kita ciptakan bersama orang terkasih."</p>
+        
+        <div class="gallery">
+            <div class="gallery-item">
+                <img class="floating-coin" src="Images/13.png" alt="Hot Cocoa">
+                <h4>Warmth of Cocoa</h4>
+                <p>Secangkir coklat hangat menemani dinginnya malam Natal.</p>
+            </div>
+            <div class="gallery-item">
+                <img class="floating-coin" src="Images/14.png" alt="Snowman">
+                <h4>Frosty Friend</h4>
+                <p>Keceriaan musim salju yang tak pernah pudar.</p>
+            </div>
+            <div class="gallery-item">
+                <img class="floating-coin" src="Images/17.png" alt="Star">
+                <h4>Guiding Star</h4>
+                <p>Bintang yang membawa harapan baru bagi semua.</p>
+            </div>
+            <div class="gallery-item">
+                <img class="floating-coin" src="Images/18.png" alt="Gingerbread House">
+                <h4>Sweet Home</h4>
+                <p>Kehangatan rumah yang manis di malam Natal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN MINUMAN -->
+    <section id="drinkPage">
+        <h2 class="page-title">Warm Christmas Drinks</h2>
+        <p class="page-subtitle">Resep minuman hangat untuk menemani malam Natal yang dingin.</p>
+        
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <img src="Images/13.png" alt="Hot Cocoa">
+                <h3>Classic Hot Cocoa</h3>
+                <ul>
+                    <li>2 cangkir susu (sapi/almond)</li>
+                    <li>2 sdm bubuk kakao murni</li>
+                    <li>1 sdm gula pasir (sesuai selera)</li>
+                    <li>Sejumput garam & vanila</li>
+                    <li>Marshmallow & whipped cream</li>
+                </ul>
+            </div>
+            <div class="recipe-card">
+                <img src="Images/10.png" alt="Santa">
+                <h3>Spiced Mulled Wine</h3>
+                <ul>
+                    <li>1 botol anggur merah (atau jus anggur)</li>
+                    <li>1 buah jeruk (irisan)</li>
+                    <li>2 batang kayu manis</li>
+                    <li>3 butir cengkeh</li>
+                    <li>Gula batu secukupnya</li>
+                </ul>
+            </div>
+        </div>
+        <button class="btn-gold" onclick="playClick(); backToHome()">Kembali ke Beranda</button>
+    </section>
+
+    <!-- HALAMAN COOKIES -->
+    <section id="cookiePage">
+        <h2 class="page-title">Chocolate Cookies</h2>
+        <p class="page-subtitle">Resep cookies coklat yang renyah di luar, lembut di dalam.</p>
+        
+        <div class="recipe-grid">
+            <div class="recipe-card" style="width: 100%; max-width: 600px;">
+                <img src="Images/18.png" alt="Cookies">
+                <h3>Bahan-bahan:</h3>
+                <ul>
+                    <li>150g mentega (suhu ruang)</li>
+                    <li>100g gula pasir & 50g gula palem</li>
+                    <li>1 butir telur</li>
+                    <li>200g tepung serbaguna</li>
+                    <li>100g dark chocolate chips</li>
+                    <li>1/2 sdt baking soda & sejumput garam</li>
+                </ul>
+                <h3 style="margin-top: 1.5rem;">Cara Membuat:</h3>
+                <ol>
+                    <li>Kocok mentega dan gula hingga lembut.</li>
+                    <li>Masukkan telur, kocok rata. Tambahkan tepung, baking soda, dan garam.</li>
+                    <li>Masukkan chocolate chips, aduk dengan spatula.</li>
+                    <li>Bulatkan adonan, panggang di suhu 180°C selama 10-12 menit.</li>
+                </ol>
+            </div>
+        </div>
+        <button class="btn-gold" onclick="playClick(); backToHome()">Kembali ke Beranda</button>
+    </section>
+
+    <!-- PAGE UPLOAD -->
+    <section id="uploadPage" style="justify-content: center; align-items: center; text-align: center;">
+        <h2 style="font-family: 'Playfair Display'; color: var(--gold); font-size: 2.5rem;">Upload 8 Fotomu</h2>
+        <p style="color: #ccc; margin-top: 1rem;">Wajib 8 foto untuk melanjutkan ke proses edit.</p>
+        <div class="upload-grid" id="uploadGrid"></div>
+        <button class="btn-gold" id="processBtn" disabled onclick="playClick(); startStory()">Buat Foto Trend</button>
+        <button class="btn-gold" style="background: transparent; border: 1px solid var(--gold); color: var(--gold); margin-top: 1rem;" onclick="playClick(); backToHome()">Kembali</button>
+    </section>
+
+    <!-- PAGE STORY PLAYER -->
+    <div id="storyPage">
+        <div class="progress-container" id="progressContainer"></div>
+        <div class="back-btn" onclick="playClick(); backToHomeFromStory()">×</div>
+        <div class="story-content" id="storyContent"></div>
+        <div class="tap-area" onclick="playClick(); nextStory()"></div>
+    </div>
+
+    <!-- PAGE HASIL -->
+    <section id="resultPage">
+        <h2 style="font-family: 'Playfair Display'; color: var(--gold); font-size: 2.5rem; margin-bottom: 2rem;">Hasil Photobooth</h2>
+        <div class="photobooth-container" id="photobooth"></div>
+        <button class="btn-gold" id="downloadBtn" onclick="playClick(); downloadPhoto()">Download PNG</button>
+        <button class="btn-gold" style="background: transparent; border: 1px solid var(--gold); color: var(--gold); margin-top: 1rem;" onclick="playClick(); location.reload()">Buat Lagi</button>
+    </section>
+
+    <script>
+        // --- LOGIKA AUDIO ---
+        const bgm = document.getElementById('bgm');
+        const clickSound = document.getElementById('click-sound');
+        const musicBtn = document.getElementById('music-toggle');
+        let isPlaying = false;
+        function toggleMusic() {
+            if (isPlaying) {
+                bgm.pause(); musicBtn.innerHTML = '🎵 Aktifkan Suara'; musicBtn.classList.remove('playing');
+            } else {
+                bgm.volume = 0.5; bgm.play().catch(e => console.log("Autoplay blokir."));
+                musicBtn.innerHTML = '🔇 Matikan Suara'; musicBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        }
+        function playClick() { if (clickSound) { clickSound.currentTime = 0; clickSound.volume = 0.8; clickSound.play().catch(e => {}); } }
+
+        // --- TEKS MERRY CHRISTMAS ---
+        const titleText = "Merry Christmas";
+        const titleContainer = document.getElementById('titleContainer');
+        titleText.split("").forEach((char, index) => {
+            const span = document.createElement('span');
+            span.textContent = char;
+            if (char === 'M') span.className = 'letter-m';
+            else if (char === 'C') span.className = 'letter-c';
+            else if (char !== " ") span.className = 'rest-text';
+            else span.innerHTML = '&nbsp;';
+            span.style.animationDelay = `${index * 0.1}s`;
+            titleContainer.appendChild(span);
+        });
+
+        // --- EFEK 3D TILT KOTAK MENU ---
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // --- GENERATE ELEMEN ABSTRAK ---
+        const abstractBg = document.getElementById('abstract-bg');
+        const pngListAbstract = ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png", "7.png", "8.png", "9.png"];
+        
+        for (let i = 0; i < 70; i++) {
+            const img = document.createElement('img');
+            const randomPng = pngListAbstract[Math.floor(Math.random() * pngListAbstract.length)];
+            img.src = `Images/${randomPng}`;
+            img.classList.add('bg-png');
+            
+            const colors = ['png-green', 'png-red', 'png-gold'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            img.classList.add(randomColor);
+            
+            const randomSize = Math.floor(Math.random() * 230) + 20;
+            img.style.width = `${randomSize}px`; img.style.height = 'auto';
+            const randomTop = Math.random() * 300; const randomLeft = Math.random() * 100;
+            img.style.top = `${randomTop}vh`; img.style.left = `${randomLeft}vw`;
+            img.style.transform = `rotate(${Math.random() * 360}deg)`;
+            img.style.animationDelay = `${Math.random() * 5}s`;
+
+            abstractBg.appendChild(img);
+        }
+
+        // --- NAVIGASI ---
+        function goToPage(pageId) {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('vibesPage').style.display = 'none';
+            
+            const page = document.getElementById(pageId);
+            page.style.display = 'flex';
+            page.style.flexDirection = 'column';
+            
+            if(pageId === 'uploadPage') generateUploadSlots();
+            window.scrollTo(0,0);
+        }
+
+        function backToHome() {
+            document.getElementById('uploadPage').style.display = 'none';
+            document.getElementById('drinkPage').style.display = 'none';
+            document.getElementById('cookiePage').style.display = 'none';
+            document.getElementById('landingPage').style.display = 'flex';
+            document.getElementById('vibesPage').style.display = 'block';
+        }
+
+        function backToHomeFromStory() {
+            document.getElementById('storyPage').style.display = 'none';
+            backToHome();
+        }
+
+        // --- DATA STORY ---
+        const lyrics = [
+            "Once bitten and twice shy", "I keep my distance", "But you still catch my eye",
+            "Tell me baby", "Do you recognize me?", "Well, it's been a year",
+            "It doesn't surprise me", "Merry Christmas 🎄"
+        ];
+
+        const elements = [
+            "Images/10.png", "Images/20.png", "Images/11.png", "Images/21.png", 
+            "Images/15.png", "Images/22.png", "Images/26.png", "Images/24.png"
+        ];
+
+        let uploadedImages = [];
+        let currentStoryIndex = 0;
+
+        function generateUploadSlots() {
+            const grid = document.getElementById('uploadGrid');
+            if (grid.children.length > 0) return;
+            for (let i = 0; i < 8; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'upload-slot';
+                slot.innerHTML = `
+                    <span>+</span>
+                    <input type="file" accept="image/*" onchange="handleFileUpload(event, ${i})">
+                    <img id="preview-${i}" alt="Foto ${i+1}">
+                `;
+                grid.appendChild(slot);
+            }
+        }
+
+        function handleFileUpload(event, index) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages[index] = e.target.result;
+                    const img = document.getElementById(`preview-${index}`);
+                    img.src = e.target.result; img.style.display = 'block';
+                    img.parentElement.querySelector('span').style.display = 'none';
+                    checkAllImages();
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function checkAllImages() {
+            let count = 0;
+            for (let i = 0; i < 8; i++) { if (uploadedImages[i]) count++; }
+            document.getElementById('processBtn').disabled = (count !== 8);
+        }
+
+        function startStory() {
+            if (uploadedImages.length < 8) return;
+            document.getElementById('uploadPage').style.display = 'none';
+            document.getElementById('storyPage').style.display = 'block';
+            
+            const storyContent = document.getElementById('storyContent');
+            const progressContainer = document.getElementById('progressContainer');
+            storyContent.innerHTML = ''; progressContainer.innerHTML = '';
+
+            for (let i = 0; i < 8; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'progress-bar'; bar.id = `bar-${i}`;
+                progressContainer.appendChild(bar);
+
+                const slide = document.createElement('div');
+                slide.className = 'story-slide'; slide.id = `slide-${i}`;
+                
+                const imageSrc = elements[i];
+                const topPos = Math.floor(Math.random() * 50) + 10; 
+                const leftPos = Math.floor(Math.random() * 70) + 15;
+
+                slide.innerHTML = `
+                    <img class="foto-user" src="${uploadedImages[i]}" alt="Foto ${i+1}">
+                    <div class="christmas-element" style="top: ${topPos}%; left: ${leftPos}%;">
+                        <img src="${imageSrc}" alt="Dekorasi">
+                    </div>
+                    <div class="lyric" id="lyric-${i}">${lyrics[i]}</div>
+                `;
+                storyContent.appendChild(slide);
+            }
+            currentStoryIndex = 0;
+            showSlide(currentStoryIndex);
+        }
+
+        function showSlide(index) {
+            document.querySelectorAll('.story-slide').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.progress-bar').forEach(el => el.classList.remove('active'));
+            document.getElementById(`slide-${index}`).classList.add('active');
+            for (let i = 0; i <= index; i++) {
+                document.getElementById(`bar-${i}`).classList.add('active');
+            }
+        }
+
+        function nextStory() {
+            if (currentStoryIndex < 7) {
+                currentStoryIndex++;
+                showSlide(currentStoryIndex);
+            } else {
+                showResultPage();
+            }
+        }
+
+        function showResultPage() {
+            document.getElementById('storyPage').style.display = 'none';
+            document.getElementById('resultPage').style.display = 'flex';
+            const photobooth = document.getElementById('photobooth');
+            photobooth.innerHTML = '';
+            const strip1 = document.createElement('div'); strip1.className = 'strip';
+            const strip2 = document.createElement('div'); strip2.className = 'strip';
+
+            for (let i = 0; i < 8; i++) {
+                const img = document.createElement('img'); img.src = uploadedImages[i];
+                if (i < 4) strip1.appendChild(img); else strip2.appendChild(img);
+            }
+            photobooth.appendChild(strip1); photobooth.appendChild(strip2);
+            document.getElementById('downloadBtn').style.display = 'inline-block';
+        }
+
+        function downloadPhoto() {
+            const photobooth = document.getElementById('photobooth');
+            html2canvas(photobooth, { backgroundColor: '#2e0101', scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Christmas_Photobooth.png';
+                link.href = canvas.toDataURL('image/png'); link.click();
+            });
+        }
+
+        // --- SALJU ---
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake'; snowflake.innerHTML = '❅'; 
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 4 + 5 + 's'; 
+            snowflake.style.fontSize = Math.random() * 10 + 6 + 'px'; 
+            container.appendChild(snowflake);
+            setTimeout(() => { snowflake.remove(); }, 9000);
+        }
+        setInterval(createSnow, 400);
+    </script>
+</body>
+</html>
