@@ -354,9 +354,12 @@
 
     <button id="music-toggle" onclick="toggleMusic()">🎵 Aktifkan Suara</button>
 
-    <!-- AUDIO -->
+    <!-- AUDIO UTAMA & KLIK -->
     <audio id="bgm" loop><source src="audio/bgm.mp3" type="audio/mpeg"></audio>
     <audio id="click-sound"><source src="audio/click.mp3" type="audio/mpeg"></audio>
+    
+    <!-- AUDIO BARU UNTUK HASIL (OnceBitten.mp3) -->
+    <audio id="result-bgm" loop><source src="audio/OnceBitten.mp3" type="audio/mpeg"></audio>
 
     <div id="abstract-bg"></div>
     <div id="snow-container"></div>
@@ -424,7 +427,7 @@
         </div>
     </section>
 
-    <!-- FOOTER (DITAMBAHKAN DI SINI) -->
+    <!-- FOOTER -->
     <footer>
         <p>Website Created by : <span>Alca</span></p>
     </footer>
@@ -519,18 +522,28 @@
         // --- LOGIKA AUDIO ---
         const bgm = document.getElementById('bgm');
         const clickSound = document.getElementById('click-sound');
+        const resultBgm = document.getElementById('result-bgm'); // Audio hasil
         const musicBtn = document.getElementById('music-toggle');
         let isPlaying = false;
+        
         function toggleMusic() {
             if (isPlaying) {
-                bgm.pause(); musicBtn.innerHTML = '🎵 Aktifkan Suara'; musicBtn.classList.remove('playing');
+                bgm.pause(); 
+                resultBgm.pause();
+                musicBtn.innerHTML = '🎵 Aktifkan Suara'; 
+                musicBtn.classList.remove('playing');
             } else {
-                bgm.volume = 0.5; bgm.play().catch(e => console.log("Autoplay blokir."));
-                musicBtn.innerHTML = '🔇 Matikan Suara'; musicBtn.classList.add('playing');
+                bgm.volume = 0.5; 
+                bgm.play().catch(e => console.log("Autoplay blokir."));
+                musicBtn.innerHTML = '🔇 Matikan Suara'; 
+                musicBtn.classList.add('playing');
             }
             isPlaying = !isPlaying;
         }
-        function playClick() { if (clickSound) { clickSound.currentTime = 0; clickSound.volume = 0.8; clickSound.play().catch(e => {}); } }
+        
+        function playClick() { 
+            if (clickSound) { clickSound.currentTime = 0; clickSound.volume = 0.8; clickSound.play().catch(e => {}); } 
+        }
 
         // --- TEKS MERRY CHRISTMAS ---
         const titleText = "Merry Christmas";
@@ -607,6 +620,12 @@
             document.getElementById('cookiePage').style.display = 'none';
             document.getElementById('landingPage').style.display = 'flex';
             document.getElementById('vibesPage').style.display = 'block';
+            
+            // Kembali ke musik utama
+            if(isPlaying) {
+                resultBgm.pause();
+                bgm.play();
+            }
         }
 
         function backToHomeFromStory() {
@@ -717,9 +736,11 @@
             }
         }
 
+        // --- MENAMPILKAN HASIL & MUSIK BARU ---
         function showResultPage() {
             document.getElementById('storyPage').style.display = 'none';
             document.getElementById('resultPage').style.display = 'flex';
+            
             const photobooth = document.getElementById('photobooth');
             photobooth.innerHTML = '';
             const strip1 = document.createElement('div'); strip1.className = 'strip';
@@ -731,6 +752,14 @@
             }
             photobooth.appendChild(strip1); photobooth.appendChild(strip2);
             document.getElementById('downloadBtn').style.display = 'inline-block';
+
+            // --- AUDIO BERGANTI SAAT MASUK HASIL ---
+            if (isPlaying) {
+                bgm.pause(); // Matikan lagu utama
+                resultBgm.currentTime = 0; // Reset lagu baru
+                resultBgm.volume = 0.5;
+                resultBgm.play().catch(e => console.log("Audio blokir.")); // Mainkan lagu baru
+            }
         }
 
         function downloadPhoto() {
